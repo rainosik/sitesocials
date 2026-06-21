@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Мої посилання</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600&display=swap');
+
+  :root{
+    --bg: #0a0a0f;
+    --bg-2: #110a14;
+    --red: #ff1b3d;
+    --red-glow: #ff1b3dbb;
+    --purple: #9b5bff;
+    --white: #f5f5fa;
+    --gray: #84848f;
+    --card: #15121a;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  html,body{
+    height:100%;
+    background: radial-gradient(ellipse at 50% -10%, #2a0f1c 0%, var(--bg) 55%) , var(--bg);
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    overflow-x:hidden;
+  }
+
+  /* Ambient animated glow */
+  .glow-blob{
+    position: fixed;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.35;
+    z-index: 0;
+    pointer-events: none;
+    animation: drift 14s ease-in-out infinite alternate;
+  }
+  .glow-blob.red{ background: var(--red); top: -200px; left: -150px; }
+  .glow-blob.purple{ background: var(--purple); bottom: -250px; right: -150px; animation-delay: 3s; }
+
+  @keyframes drift{
+    0%{ transform: translate(0,0) scale(1); }
+    100%{ transform: translate(40px,30px) scale(1.1); }
+  }
+
+  .wrap{
+    position: relative;
+    z-index: 1;
+    min-height: 100%;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding: 64px 20px 40px;
+  }
+
+  /* Avatar */
+  .avatar{
+    width: 104px; height: 104px;
+    border-radius: 28px;
+    background: linear-gradient(135deg, var(--red), var(--purple));
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Rajdhani', sans-serif;
+    font-weight:700;
+    font-size: 40px;
+    color: var(--white);
+    box-shadow: 0 0 0 2px #ffffff14, 0 0 40px -8px var(--red-glow);
+    transform: rotate(-3deg);
+    margin-bottom: 22px;
+  }
+
+  .name{
+    font-family:'Rajdhani', sans-serif;
+    font-weight:700;
+    font-size: 30px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    background: linear-gradient(90deg, #fff, #ffd2da);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .tagline{
+    margin-top: 6px;
+    color: var(--gray);
+    font-size: 14px;
+    letter-spacing: 0.4px;
+  }
+
+  .divider{
+    width: 60px;
+    height: 3px;
+    margin: 26px 0 30px;
+    background: linear-gradient(90deg, var(--red), var(--purple));
+    clip-path: polygon(8% 0, 100% 0, 92% 100%, 0% 100%);
+  }
+
+  /* Top quick-access social row */
+  .social-row{
+    display:flex;
+    gap: 14px;
+    margin-top: 22px;
+  }
+
+  .social-row a{
+    width: 50px; height: 50px;
+    border-radius: 50%;
+    display:flex; align-items:center; justify-content:center;
+    background: var(--card);
+    border: 1px solid #ffffff18;
+    text-decoration:none;
+    position: relative;
+    transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+  }
+
+  .social-row a svg{ width: 22px; height: 22px; position:relative; z-index:1; }
+
+  .social-row a::after{
+    content:"";
+    position:absolute;
+    inset:-1px;
+    border-radius: 50%;
+    background: var(--accent, var(--red));
+    opacity: 0;
+    filter: blur(10px);
+    transition: opacity .2s ease;
+    z-index:0;
+  }
+
+  .social-row a:hover{
+    transform: translateY(-4px);
+    border-color: var(--accent, var(--red));
+    box-shadow: 0 8px 24px -8px var(--accent, var(--red));
+  }
+  .social-row a:hover::after{ opacity: 0.35; }
+
+  /* Links list */
+  .links{
+    width: 100%;
+    max-width: 420px;
+    display:flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .link-card{
+    position: relative;
+    display:flex;
+    align-items:center;
+    gap: 16px;
+    background: var(--card);
+    border: 1px solid #ffffff14;
+    padding: 16px 18px;
+    text-decoration:none;
+    color: var(--white);
+    clip-path: polygon(0 0, 100% 0, 100% 80%, 96% 100%, 0 100%);
+    transition: transform .18s ease, border-color .18s ease, background .18s ease;
+    overflow: hidden;
+  }
+
+  .link-card::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background: linear-gradient(90deg, var(--accent, var(--red)), transparent 60%);
+    opacity: 0;
+    transition: opacity .18s ease;
+  }
+
+  .link-card:hover{
+    transform: translateX(6px);
+    border-color: var(--accent, var(--red));
+    background: #1a1620;
+  }
+  .link-card:hover::before{ opacity: 0.12; }
+
+  .link-card .icon{
+    width: 38px; height: 38px;
+    flex-shrink:0;
+    display:flex; align-items:center; justify-content:center;
+    border-radius: 10px;
+    background: #ffffff0d;
+    position: relative;
+    z-index:1;
+  }
+  .link-card .icon svg{ width: 20px; height: 20px; }
+
+  .link-text{ position: relative; z-index:1; }
+  .link-text .platform{
+    font-family:'Rajdhani', sans-serif;
+    font-weight:700;
+    font-size: 17px;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+  }
+  .link-text .handle{
+    font-size: 12.5px;
+    color: var(--gray);
+    margin-top: 1px;
+  }
+
+  .arrow{
+    margin-left:auto;
+    color: var(--gray);
+    font-size: 18px;
+    position: relative; z-index:1;
+    transition: transform .18s ease, color .18s ease;
+  }
+  .link-card:hover .arrow{ transform: translateX(3px); color: var(--white); }
+
+  footer{
+    margin-top: 44px;
+    font-size: 12px;
+    color: #5a5a64;
+    letter-spacing: 0.3px;
+    text-align:center;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .glow-blob{ animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="glow-blob red"></div>
+<div class="glow-blob purple"></div>
+
+<div class="wrap">
+
+  <div class="avatar">YN</div>
+  <div class="name">Твоє Ім'я</div>
+  <div class="tagline">всі мої посилання в одному місці</div>
+
+  <div class="social-row">
+    <a style="--accent:#9146FF" href="https://twitch.tv/your_username" target="_blank" rel="noopener" aria-label="Twitch">
+      <svg viewBox="0 0 24 24" fill="#9146FF"><path d="M3.5 2 2 6v14h5v2h3l2-2h4l4-4V2H3.5zm15 11-3 3h-4l-2 2v-2H5V4h13.5v9z"/><path d="M14.5 7h2v5h-2zM9.5 7h2v5h-2z"/></svg>
+    </a>
+    <a style="--accent:#FF0000" href="https://youtube.com/@your_channel" target="_blank" rel="noopener" aria-label="YouTube">
+      <svg viewBox="0 0 24 24" fill="#FF0000"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+    </a>
+    <a style="--accent:#29A9EB" href="https://t.me/your_channel" target="_blank" rel="noopener" aria-label="Telegram канал">
+      <svg viewBox="0 0 24 24" fill="#29A9EB"><path d="M22 3.5 2.4 11.2c-1.3.5-1.3 1.2-.2 1.6l5 1.6 1.9 6c.2.6.5.8 1 .8.4 0 .6-.2.9-.5l2.5-2.4 5 3.7c.9.5 1.6.3 1.8-.9l3.3-15.5c.3-1.4-.5-2.1-1.6-1.6zM8 14.3l9.7-6.1c.5-.3.9-.1.5.2L9.9 16l-.3 3.4-1.6-5.1z"/></svg>
+    </a>
+    <a style="--accent:#E1306C" href="https://instagram.com/your_username" target="_blank" rel="noopener" aria-label="Instagram">
+      <svg viewBox="0 0 24 24" fill="#E1306C"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 2 .3 2.4.5.6.2 1 .5 1.5 1 .4.4.7.9 1 1.5.2.5.4 1.2.5 2.4.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.3 2-.5 2.4-.2.6-.5 1-1 1.5-.4.4-.9.7-1.5 1-.5.2-1.2.4-2.4.5-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-2-.3-2.4-.5-.6-.2-1-.5-1.5-1-.4-.4-.7-.9-1-1.5-.2-.5-.4-1.2-.5-2.4C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.9c.1-1.2.3-2 .5-2.4.2-.6.5-1 1-1.5.4-.4.9-.7 1.5-1 .5-.2 1.2-.4 2.4-.5C8.4 2.2 8.8 2.2 12 2.2zm0 1.8c-3.1 0-3.5 0-4.7.1-1 .1-1.6.2-1.9.4-.5.2-.8.4-1.2.7-.3.3-.5.6-.7 1.1-.1.3-.3.9-.4 1.9-.1 1.2-.1 1.6-.1 4.7s0 3.5.1 4.7c.1 1 .2 1.6.4 1.9.2.5.4.8.7 1.1.3.3.6.5 1.1.7.3.1.9.3 1.9.4 1.2.1 1.6.1 4.7.1s3.5 0 4.7-.1c1-.1 1.6-.2 1.9-.4.5-.2.8-.4 1.1-.7.3-.3.5-.6.7-1.1.1-.3.3-.9.4-1.9.1-1.2.1-1.6.1-4.7s0-3.5-.1-4.7c-.1-1-.2-1.6-.4-1.9-.2-.5-.4-.8-.7-1.1-.3-.3-.6-.5-1.1-.7-.3-.1-.9-.3-1.9-.4-1.2-.1-1.6-.1-4.7-.1zm0 3.5a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 1.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4zm5.3-2a1.2 1.2 0 1 1-2.4 0 1.2 1.2 0 0 1 2.4 0z"/></svg>
+    </a>
+    <a style="--accent:#29A9EB" href="https://t.me/your_personal" target="_blank" rel="noopener" aria-label="Telegram особистий">
+      <svg viewBox="0 0 24 24" fill="#29A9EB"><path d="M22 3.5 2.4 11.2c-1.3.5-1.3 1.2-.2 1.6l5 1.6 1.9 6c.2.6.5.8 1 .8.4 0 .6-.2.9-.5l2.5-2.4 5 3.7c.9.5 1.6.3 1.8-.9l3.3-15.5c.3-1.4-.5-2.1-1.6-1.6zM8 14.3l9.7-6.1c.5-.3.9-.1.5.2L9.9 16l-.3 3.4-1.6-5.1z"/></svg>
+    </a>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="links">
+
+    <!-- TWITCH -->
+    <a class="link-card" style="--accent:#9146FF" href="https://twitch.tv/your_username" target="_blank" rel="noopener">
+      <div class="icon">
+        <svg viewBox="0 0 24 24" fill="#9146FF"><path d="M3.5 2 2 6v14h5v2h3l2-2h4l4-4V2H3.5zm15 11-3 3h-4l-2 2v-2H5V4h13.5v9z"/><path d="M14.5 7h2v5h-2zM9.5 7h2v5h-2z"/></svg>
+      </div>
+      <div class="link-text">
+        <div class="platform">Twitch</div>
+        <div class="handle">@your_username</div>
+      </div>
+      <div class="arrow">→</div>
+    </a>
+
+    <!-- YOUTUBE -->
+    <a class="link-card" style="--accent:#FF0000" href="https://youtube.com/@your_channel" target="_blank" rel="noopener">
+      <div class="icon">
+        <svg viewBox="0 0 24 24" fill="#FF0000"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+      </div>
+      <div class="link-text">
+        <div class="platform">YouTube</div>
+        <div class="handle">@your_channel</div>
+      </div>
+      <div class="arrow">→</div>
+    </a>
+
+    <!-- TELEGRAM CHANNEL -->
+    <a class="link-card" style="--accent:#29A9EB" href="https://t.me/your_channel" target="_blank" rel="noopener">
+      <div class="icon">
+        <svg viewBox="0 0 24 24" fill="#29A9EB"><path d="M22 3.5 2.4 11.2c-1.3.5-1.3 1.2-.2 1.6l5 1.6 1.9 6c.2.6.5.8 1 .8.4 0 .6-.2.9-.5l2.5-2.4 5 3.7c.9.5 1.6.3 1.8-.9l3.3-15.5c.3-1.4-.5-2.1-1.6-1.6zM8 14.3l9.7-6.1c.5-.3.9-.1.5.2L9.9 16l-.3 3.4-1.6-5.1z"/></svg>
+      </div>
+      <div class="link-text">
+        <div class="platform">Telegram — канал</div>
+        <div class="handle">t.me/your_channel</div>
+      </div>
+      <div class="arrow">→</div>
+    </a>
+
+    <!-- INSTAGRAM -->
+    <a class="link-card" style="--accent:#E1306C" href="https://instagram.com/your_username" target="_blank" rel="noopener">
+      <div class="icon">
+        <svg viewBox="0 0 24 24" fill="#E1306C"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 2 .3 2.4.5.6.2 1 .5 1.5 1 .4.4.7.9 1 1.5.2.5.4 1.2.5 2.4.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.3 2-.5 2.4-.2.6-.5 1-1 1.5-.4.4-.9.7-1.5 1-.5.2-1.2.4-2.4.5-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-2-.3-2.4-.5-.6-.2-1-.5-1.5-1-.4-.4-.7-.9-1-1.5-.2-.5-.4-1.2-.5-2.4C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.9c.1-1.2.3-2 .5-2.4.2-.6.5-1 1-1.5.4-.4.9-.7 1.5-1 .5-.2 1.2-.4 2.4-.5C8.4 2.2 8.8 2.2 12 2.2zm0 1.8c-3.1 0-3.5 0-4.7.1-1 .1-1.6.2-1.9.4-.5.2-.8.4-1.2.7-.3.3-.5.6-.7 1.1-.1.3-.3.9-.4 1.9-.1 1.2-.1 1.6-.1 4.7s0 3.5.1 4.7c.1 1 .2 1.6.4 1.9.2.5.4.8.7 1.1.3.3.6.5 1.1.7.3.1.9.3 1.9.4 1.2.1 1.6.1 4.7.1s3.5 0 4.7-.1c1-.1 1.6-.2 1.9-.4.5-.2.8-.4 1.1-.7.3-.3.5-.6.7-1.1.1-.3.3-.9.4-1.9.1-1.2.1-1.6.1-4.7s0-3.5-.1-4.7c-.1-1-.2-1.6-.4-1.9-.2-.5-.4-.8-.7-1.1-.3-.3-.6-.5-1.1-.7-.3-.1-.9-.3-1.9-.4-1.2-.1-1.6-.1-4.7-.1zm0 3.5a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 1.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4zm5.3-2a1.2 1.2 0 1 1-2.4 0 1.2 1.2 0 0 1 2.4 0z"/></svg>
+      </div>
+      <div class="link-text">
+        <div class="platform">Instagram</div>
+        <div class="handle">@your_username</div>
+      </div>
+      <div class="arrow">→</div>
+    </a>
+
+    <!-- TELEGRAM PERSONAL -->
+    <a class="link-card" style="--accent:#29A9EB" href="https://t.me/your_personal" target="_blank" rel="noopener">
+      <div class="icon">
+        <svg viewBox="0 0 24 24" fill="#29A9EB"><path d="M22 3.5 2.4 11.2c-1.3.5-1.3 1.2-.2 1.6l5 1.6 1.9 6c.2.6.5.8 1 .8.4 0 .6-.2.9-.5l2.5-2.4 5 3.7c.9.5 1.6.3 1.8-.9l3.3-15.5c.3-1.4-.5-2.1-1.6-1.6zM8 14.3l9.7-6.1c.5-.3.9-.1.5.2L9.9 16l-.3 3.4-1.6-5.1z"/></svg>
+      </div>
+      <div class="link-text">
+        <div class="platform">Telegram — особистий</div>
+        <div class="handle">t.me/your_personal</div>
+      </div>
+      <div class="arrow">→</div>
+    </a>
+
+  </div>
+
+  <footer>зроблено для тебе ✦</footer>
+
+</div>
+
+</body>
+</html>
